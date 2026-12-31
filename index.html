@@ -64,7 +64,7 @@ button{padding:9px 16px;border:0;border-radius:9px;background:#c0392b;color:#fff
 <div class="card"><h2>分时走势</h2>
 <div class="legend"><span style="color:#2456c8">— 分时</span><span style="color:#c0392b">-- 预买</span><span style="color:#15936b">-- 预卖</span></div>
 <canvas id="chart" width="680" height="280"></canvas>
-<div class="small">预买/预卖为分时均价上下各0.16%的观察带，价格触及即在图中标注并记入区间记录。</div></div>
+<div class="small">买卖点已在图中以红/绿标签标注。预买/预卖为分时均价上下各0.16%的观察带，价格触及即在图中标注并记入区间记录。</div></div>
 
 <div class="card"><h2>区间记录 <span id="recCount" class="small"></span></h2><table id="records"></table></div>
 
@@ -154,8 +154,8 @@ function drawChart(pts,recs){
  x.strokeStyle='#2456c8';x.lineWidth=2.2;x.beginPath();
  pts.forEach((p,i)=>i?x.lineTo(X(i),Y(p.price)):x.moveTo(X(i),Y(p.price)));x.stroke();
  recs.forEach(r=>{const i=pts.findIndex(p=>p.t===r.t);if(i<0)return;
-  x.fillStyle=r.type==='低'?'#c0392b':'#15936b';x.beginPath();x.arc(X(i),Y(r.price),5,0,7);x.fill();
-  x.font='bold 13px sans-serif';x.fillText(r.type+' '+r.price.toFixed(2),Math.min(590,X(i)-18),Y(r.price)+(r.type==='低'?22:-12))});
+  x.fillStyle=r.type==='低'?'#c0392b':'#15936b';x.beginPath();x.arc(X(i),Y(r.price),8,0,7);x.fill();
+  x.font='bold 15px sans-serif';const label=(r.type==='低'?'预买 ':'预卖 ')+r.price.toFixed(2);const lx=Math.max(52,Math.min(560,X(i)-34)),ly=Y(r.price)+(r.type==='低'?30:-18);x.fillStyle='#fff';x.fillRect(lx-4,ly-16,92,22);x.strokeStyle=r.type==='低'?'#c0392b':'#15936b';x.strokeRect(lx-4,ly-16,92,22);x.fillStyle=r.type==='低'?'#c0392b':'#15936b';x.fillText(label,lx,ly)});
  const last=pts[pts.length-1],vw=last.amt/(last.vol*100);
  x.fillStyle='#c0392b';x.font='bold 14px sans-serif';x.fillText('预买 '+(vw-vw*0.0016).toFixed(2),560,Y(vw-vw*0.0016)+18);
  x.fillStyle='#15936b';x.fillText('预卖 '+(vw+vw*0.0016).toFixed(2),560,Y(vw+vw*0.0016)-8);
